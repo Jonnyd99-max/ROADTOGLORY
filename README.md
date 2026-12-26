@@ -2,7 +2,7 @@
 
 A playable, local-first football owner simulation built with React, TypeScript and Vite. No backend, accounts or paid APIs.
 
-The console-style interface follows the supplied classic LMA club-information reference: silver status framing, navy panels, cyan ability bars, home/away kits, a stadium render and bottom navigation. `src/console.css` holds the presentation skin. Generated kit and stadium raster assets are bundled for offline use. Desktop and 412 × 915 phone viewport checks are recorded in `design-qa.md`.
+The broadcast-modern interface uses dark glass panels, club-colour accent lighting, big tabular numerals, animated ability/stat bars, generated player avatars with rating badges, a broadcast match centre with goal-momentum graph and full-screen goal takeover, and a bottom navigation dock. `src/broadcast.css` holds the presentation skin; `src/Broadcast.tsx` holds count-up numbers, avatars, form chips and the goal takeover. Generated kit and stadium raster assets are bundled for offline use. Desktop and 412 × 915 phone viewport checks are recorded in `design-qa.md`.
 
 ## Setup
 
@@ -84,11 +84,11 @@ Ability bars show starting ability in blue and net earned growth as a green exte
 
 ## Saves and offline play
 
-IndexedDB autosaves every decision on this browser/device. Career provides a separate manual save slot, restore and JSON export for safekeeping. JSON import is not yet available. Browser data deletion removes local careers. A service worker caches the production app after its first online visit. Install from your browser menu on Android/desktop. Offline support is a production-build feature, not the Vite dev server. Font fallbacks remain available offline.
+IndexedDB autosaves every decision on this browser/device. Career provides a separate manual save slot, restore, JSON export and validated JSON import (with a confirm/replace step) for safekeeping and moving between devices. Browser data deletion removes local careers. A service worker caches the production app after its first online visit. Install from your browser menu on Android/desktop. Offline support is a production-build feature, not the Vite dev server. Font fallbacks remain available offline.
 
 ## GitHub Pages
 
-Vite base is `/ROADTOGLORY/`, matching this repository. CI tests and builds pushes and pull requests. Deployment is **manual only**: choose GitHub Actions as the Pages source in repository settings, then run **Deploy to GitHub Pages (manual)**. That workflow reruns tests before uploading and deploying. No deployment was triggered during development.
+Vite base is `/ROADTOGLORY/`, matching this repository. CI tests and builds pushes and pull requests. Deployment is automatic on push to `main` (choose GitHub Actions as the Pages source in repository settings); **Deploy to GitHub Pages** can also be run manually. That workflow reruns tests before uploading and deploying.
 
 ## Architecture and testing
 
@@ -204,4 +204,4 @@ Regression tests use isolated league-only career fixtures for established econom
 - Rival bids are visible on paid-market player cards and affect the fee and wage quote, including role/perk calculations. Rival clubs may sign those players at the stated decision week. Completed rival signings persist and can appear in their new club's match squad.
 - Summer and January deadline weeks generate extra bids, while year-round recruitment remains available. Free-agent and loan pools retain their annual refresh. Market news is included in the existing weekly digest; cups do not generate an extra market week.
 
-Run the existing setup commands above for the local preview. `pnpm test` includes deterministic shooting/keeper/defence tests, transfer fees and counter-offers, expiry, rival signings, player reactions, migrations and IndexedDB resume checks. Tests use at most two workers to keep the larger seeded suite predictable on laptops. Deployment remains manual.
+Run the existing setup commands above for the local preview. `pnpm test` includes deterministic shooting/keeper/defence tests, transfer fees and counter-offers, expiry, rival signings, player reactions, migrations and IndexedDB resume checks. Tests use at most two workers to keep the larger seeded suite predictable on laptops. Deployment runs automatically on push to main and can also be dispatched manually.
